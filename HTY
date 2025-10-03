@@ -1,0 +1,234 @@
+local Translations = {
+    -- 功能分类
+    ["Troll"] = "整蛊",
+    ["Device Spoofer"] = "设备伪装",
+    ["Chat"] = "聊天",
+    ["FE"] = "全服执行",
+    ["ESP"] = "透视",
+    ["Trails"] = "轨迹",
+    ["Lighting"] = "光照",
+    ["Map"] = "地图",
+    ["Aura Ring"] = "光环",
+    ["Jump Power"] = "跳跃力",
+    ["Bunny Hop"] = "兔子跳",
+    ["Auto Jump"] = "自动跳跃",
+    ["Snipe Player"] = "狙击玩家",
+    ["Animations"] = "动画",
+    ["Anti Aim"] = "防瞄准",
+    ["No Clip"] = "穿墙",
+    ["Fly"] = "飞行",
+    ["Infinite Jump"] = "无限跳跃",
+    ["Speed Hack"] = "速度修改",
+    ["Custom FOV"] = "自定义视野",
+    ["Xray"] = "X光",
+    ["Combat"] = "战斗",
+    ["Blatant"] = "显眼",
+    ["Visuals"] = "视觉",
+    ["Misc"] = "杂项",
+    ["Settings"] = "设置",
+    ["Info"] = "信息",
+    ["SilentAim"] = "静默瞄准",
+    ["Wallbang"] = "穿墙射击",
+    ["Gun Mods"] = "枪械修改",
+    ["Trigger Bot"] = "触发 bot",
+    ["Fov"] = "视野",
+    ["Kill All"] = "全灭",
+
+    -- 子功能
+    ["Bullet Annoy"] = "子弹骚扰",
+    ["FE Sunglasses"] = "全服墨镜",
+    ["Crash Server"] = "崩溃服务器",
+    ["Device Manipulator"] = "设备操控",
+    ["IsChad"] = "是查德",
+    ["VIP"] = "VIP",
+    ["Romin"] = "罗敏",
+    ["IsAdmin"] = "是管理员",
+    ["GroupMember"] = "群成员",
+    ["Workshop"] = "工坊",
+    ["OldVIP"] = "老VIP",
+    ["[FE] HiddenCratesExploit"] = "[全服] 隐藏箱子漏洞",
+    ["Tracers"] = "追踪线",
+    ["Box ESP"] = "方框透视",
+    ["Skeleton ESP"] = "骨骼透视",
+    ["Disable For Teammates"] = "队友禁用",
+    ["Name ESP"] = "名称透视",
+    ["Head Position"] = "头部位置",
+    ["Show Distance"] = "显示距离",
+    ["Show Speed"] = "显示速度",
+    ["Enabled"] = "启用",
+    ["Fire From Gun"] = "枪械火焰",
+    ["Purple Tracers"] = "紫色追踪线",
+    ["Width"] = "宽度",
+    ["Transparency"] = "透明度",
+    ["Lifetime (ms)"] = "持续时间(毫秒)",
+    ["Fade Time (ms)"] = "衰减时间(毫秒)",
+    ["Fire Rate (ms)"] = "射速(毫秒)",
+    ["Max Distance"] = "最大距离",
+    ["Material"] = "材质",
+    ["Neon"] = "霓虹",
+    ["Clear Tracers"] = "清除追踪线",
+    ["Enable Aura"] = "启用光环",
+    ["Glow"] = "发光",
+    ["Pulse"] = "脉冲",
+    ["Radius"] = "半径",
+    ["JumpPower"] = "跳跃力",
+    ["JumpPower Value"] = "跳跃力数值",
+    ["Bunny Hop"] = "兔子跳",
+    ["BunnyHop Speed"] = "兔子跳速度",
+    ["AutoJump"] = "自动跳跃",
+    ["Snipe Player"] = "狙击玩家",
+    ["Enter Target to Snipe"] = "输入狙击目标",
+    ["Spin Detection"] = "旋转检测",
+    ["Movement Detection"] = "移动检测",
+    ["Disable Animations"] = "禁用动画",
+    ["Anti Aim"] = "防瞄准",
+    ["Anti Aim Speed"] = "防瞄准速度",
+    ["No Clip"] = "穿墙",
+    ["Fly"] = "飞行",
+    ["Fly Speed"] = "飞行速度",
+    ["Infinite Jump"] = "无限跳跃",
+    ["SpeedHack"] = "速度修改",
+    ["SpeedHack Volume"] = "速度修改幅度",
+    ["Enable FOV"] = "启用视野",
+    ["FOV Value"] = "视野数值",
+    ["Enable Xray"] = "启用X光",
+    ["Silent Aim"] = "静默瞄准",
+    ["AEC System"] = "AEC系统",
+    ["Hit Chance"] = "命中概率",
+    ["WallBang"] = "穿墙射击",
+    ["Method"] = "方法",
+    ["Hitbox"] = "命中箱",
+    ["Aimbot"] = "自瞄",
+    ["MB2 To Aimbot"] = "鼠标中键自瞄",
+    ["Wall Check"] = "穿墙检测",
+    ["Smoothness"] = "平滑度",
+    ["Prediction"] = "预测",
+    ["Aim Part"] = "瞄准部位",
+    ["Head"] = "头部",
+    ["Anti Recoil"] = "防后坐力",
+    ["Rapid Fire"] = "速射",
+    ["Instant Reload"] = "瞬间换弹",
+    ["Anti Spread"] = "防扩散",
+    ["Always Auto"] = "始终自动",
+    ["Inf Ammo"] = "无限弹药",
+    ["Purplish Gun"] = "紫色枪械",
+    ["Transparent Gun"] = "透明枪械",
+    ["No Spray"] = "无后坐",
+    ["Triggerbot"] = "触发 bot",
+    ["Show Fov"] = "显示视野",
+    ["Fov Size"] = "视野大小",
+    ["Enable"] = "启用",
+    ["Teleport"] = "传送"
+}
+
+local function translateText(text)
+    if not text or type(text) ~= "string" then return text end
+    
+    if Translations[text] then
+        return Translations[text]
+    end
+    
+    for en, cn in pairs(Translations) do
+        if text:find(en) then
+            return text:gsub(en, cn)
+        end
+    end
+    
+    return text
+end
+
+local function setupTranslationEngine()
+    local success, err = pcall(function()
+        local oldIndex = getrawmetatable(game).__newindex
+        setreadonly(getrawmetatable(game), false)
+        
+        getrawmetatable(game).__newindex = newcclosure(function(t, k, v)
+            if (t:IsA("TextLabel") or t:IsA("TextButton") or t:IsA("TextBox")) and k == "Text" then
+                v = translateText(tostring(v))
+            end
+            return oldIndex(t, k, v)
+        end)
+        
+        setreadonly(getrawmetatable(game), true)
+    end)
+    
+    if not success then
+        warn("元表劫持失败:", err)
+       
+        local translated = {}
+        local function scanAndTranslate()
+            for _, gui in ipairs(game:GetService("CoreGui"):GetDescendants()) do
+                if (gui:IsA("TextLabel") or gui:IsA("TextButton") or gui:IsA("TextBox")) and not translated[gui] then
+                    pcall(function()
+                        local text = gui.Text
+                        if text and text ~= "" then
+                            local translatedText = translateText(text)
+                            if translatedText ~= text then
+                                gui.Text = translatedText
+                                translated[gui] = true
+                            end
+                        end
+                    end)
+                end
+            end
+            
+            local player = game:GetService("Players").LocalPlayer
+            if player and player:FindFirstChild("PlayerGui") then
+                for _, gui in ipairs(player.PlayerGui:GetDescendants()) do
+                    if (gui:IsA("TextLabel") or gui:IsA("TextButton") or gui:IsA("TextBox")) and not translated[gui] then
+                        pcall(function()
+                            local text = gui.Text
+                            if text and text ~= "" then
+                                local translatedText = translateText(text)
+                                if translatedText ~= text then
+                                    gui.Text = translatedText
+                                    translated[gui] = true
+                                end
+                            end
+                        end)
+                    end
+                end
+            end
+        end
+        
+        local function setupDescendantListener(parent)
+            parent.DescendantAdded:Connect(function(descendant)
+                if descendant:IsA("TextLabel") or descendant:IsA("TextButton") or descendant:IsA("TextBox") then
+                    task.wait(0.1)
+                    pcall(function()
+                        local text = descendant.Text
+                        if text and text ~= "" then
+                            local translatedText = translateText(text)
+                            if translatedText ~= text then
+                                descendant.Text = translatedText
+                            end
+                        end
+                    end)
+                end
+            end)
+        end
+        
+        pcall(setupDescendantListener, game:GetService("CoreGui"))
+        local player = game:GetService("Players").LocalPlayer
+        if player and player:FindFirstChild("PlayerGui") then
+            pcall(setupDescendantListener, player.PlayerGui)
+        end
+        
+        while true do
+            scanAndTranslate()
+            task.wait(3)
+        end
+    end
+end
+
+task.wait(2)
+
+setupTranslationEngine()
+
+local success, err = pcall(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Sempiller/Lithium/refs/heads/main/main.lua"))()
+end)
+
+if not success then
+    warn("加载失败:", err)
+end
